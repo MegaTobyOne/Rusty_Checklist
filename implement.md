@@ -1,4 +1,4 @@
-# Implementation Plan — Rotating Leadership Checklist (React + TypeScript + Vercel)
+# Implementation Plan — Rusty Checklist (React + TypeScript + Vercel)
 
 ## 1) Goal
 Build a simple internal web app that supports rotating leadership cycles with:

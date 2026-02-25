@@ -1,0 +1,101 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "App: Dev",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "isBackground": true,
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "App: Test",
+      "type": "shell",
+      "command": "npm",
+      "args": ["test"],
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "App: Build",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: Status",
+      "type": "shell",
+      "command": "git status --short --branch",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: Sync Main",
+      "type": "shell",
+      "command": "git checkout main && (git remote get-url origin >/dev/null 2>&1 && git pull --ff-only origin main || echo 'No origin remote configured; skipped pull')",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: New Feature Branch",
+      "type": "shell",
+      "command": "git checkout main && (git remote get-url origin >/dev/null 2>&1 && git pull --ff-only origin main || echo 'No origin remote configured; using local main') && git checkout -b feature/${input:branchName}",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: New Fix Branch",
+      "type": "shell",
+      "command": "git checkout main && (git remote get-url origin >/dev/null 2>&1 && git pull --ff-only origin main || echo 'No origin remote configured; using local main') && git checkout -b fix/${input:branchName}",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: Push Current Branch",
+      "type": "shell",
+      "command": "BRANCH=$(git rev-parse --abbrev-ref HEAD) && git push -u origin \"$BRANCH\"",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: Rebase Current Branch on Main",
+      "type": "shell",
+      "command": "BRANCH=$(git rev-parse --abbrev-ref HEAD) && [ \"$BRANCH\" = \"main\" ] && echo 'Already on main' || (git fetch origin main && git rebase origin/main)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "branchName",
+      "type": "promptString",
+      "description": "Branch short name (for example: checklist-export-fix)",
+      "default": "my-change"
+    }
+  ]
+}

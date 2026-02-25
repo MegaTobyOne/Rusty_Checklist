@@ -1,0 +1,13 @@
+# Default owner for all files in this repository.
+# Replace @your-github-handle with your real GitHub username/org team.
+* @your-github-handle
+
+# App ownership
+/app/ @your-github-handle
+
+# Process and docs ownership
+/.github/ @your-github-handle
+/*.md @your-github-handle
+
+# VS Code workspace config ownership
+/.vscode/ @your-github-handle
